@@ -19,6 +19,14 @@ export function commitUrl(sha: string): string {
 
 export const siteUpdates: SiteUpdate[] = [
     {
+        date: "2026-11-30",
+        commit: "54790dc5a7e51a682ef3befdb71166459a14287a",
+        message: {
+            ja: "DockMorph と PaceRill を Works に追加",
+            en: "Added DockMorph and PaceRill to Works",
+        },
+    },
+    {
         date: "2026-11-20",
         commit: "860b1b34cea80db924ca2f789eb071defdf3ad7e",
         message: {
