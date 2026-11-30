@@ -77,8 +77,8 @@ export const aboutPage = {
                     id: "desktop",
                     label: { ja: "Desktop", en: "Desktop" },
                     description: {
-                        ja: "LiveWallPaper・Curstyle（macOS）や ceyrad（macOS / Windows）などのアプリ",
-                        en: "Apps such as LiveWallPaper and Curstyle (macOS) and ceyrad (macOS / Windows)",
+                        ja: "LiveWallPaper・Curstyle・DockMorph・PaceRill（macOS）や ceyrad（macOS / Windows）などのアプリ",
+                        en: "Apps such as LiveWallPaper, Curstyle, DockMorph, and PaceRill (macOS) and ceyrad (macOS / Windows)",
                     },
                 },
                 {

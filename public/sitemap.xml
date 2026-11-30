@@ -49,6 +49,14 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://prason.dev/works/dockmorph/</loc>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://prason.dev/works/pacerill/</loc>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://prason.dev/works/xaeronav/</loc>
         <priority>0.6</priority>
     </url>

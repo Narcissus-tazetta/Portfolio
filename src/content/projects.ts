@@ -353,6 +353,106 @@ export const projects: Project[] = [
         category: "app",
     },
     {
+        id: "dockmorph",
+        title: "DockMorph",
+        description: {
+            ja: "他のアプリのアイコンを好きな画像に差し替え、純正の Dock で動かせる macOS アプリ",
+            en: "A macOS app that replaces other apps' icons with your own images and animates them in the native Dock.",
+        },
+        context: {
+            ja: "アプリのアイコンを好きな画像にして、Dock で動かしたかったので作った。",
+            en: "I wanted to use my own images as app icons and see them move in the Dock, so I built it.",
+        },
+        href: "https://github.com/Narcissus-tazetta/DockMorph",
+        detailLayout: "github-release",
+        links: {
+            github: "https://github.com/Narcissus-tazetta/DockMorph",
+            release: "https://github.com/Narcissus-tazetta/DockMorph/releases",
+        },
+        tags: ["Desktop", "macOS", "Customization"],
+        impact: {
+            ja: "Dock を置き換えず、アプリの署名も変えずにアイコンを差し替える",
+            en: "Swaps icons without replacing the Dock or changing app signatures",
+        },
+        techStack: ["Rust", "Swift", "GPUI", "Sparkle"],
+        features: [
+            {
+                ja: "PNG や GIF などの画像を、Dock・Finder・アプリ切り替えのアイコンに設定",
+                en: "Use PNG, GIF, and other images as icons in the Dock, Finder, and app switcher",
+            },
+            {
+                ja: "実験機能として、起動中のアプリの Dock タイルで GIF を再生",
+                en: "Experimental: play a GIF in a running app's Dock tile",
+            },
+            {
+                ja: "アプリの更新でアイコンが外れても自動で付け直す",
+                en: "Reapplies icons automatically when an app update removes them",
+            },
+            {
+                ja: "登録を外すと、アイコンを含めて元の状態に復元",
+                en: "Unregistering an app restores its original icon",
+            },
+            {
+                ja: "Sparkle によるアプリ内アップデート",
+                en: "In-app updates via Sparkle",
+            },
+        ],
+        thumbnail: "/works/dockmorph.webp",
+        kind: "personal",
+        category: "app",
+    },
+    {
+        id: "pacerill",
+        title: "PaceRill",
+        description: {
+            ja: "大きなアップロード中も、通信やアプリの反応を保つ macOS メニューバーアプリ",
+            en: "A macOS menu bar app that keeps your connection and apps responsive during large uploads.",
+        },
+        context: {
+            ja: "VPNなしでどこまで速くできるか気になったので作った。",
+            en: "I was curious how fast I could make things without a VPN, so I built it.",
+        },
+        href: "https://pacerill.prason.dev/",
+        detailLayout: "github-release",
+        links: {
+            github: "https://github.com/Narcissus-tazetta/PaceRill",
+            demo: "https://pacerill.prason.dev/",
+            release: "https://github.com/Narcissus-tazetta/PaceRill/releases",
+        },
+        tags: ["Desktop", "macOS", "Network"],
+        impact: {
+            ja: "VPN もプロキシも使わず、回線に必要なぶんだけ通信を絞る",
+            en: "Slows traffic only as much as the network needs, with no VPN or proxy",
+        },
+        techStack: ["Rust", "Swift", "AppKit", "Sparkle"],
+        features: [
+            {
+                ja: "ルーターまでの遅れを見て、上り（と大きな下り）の上限を自動調整",
+                en: "Watches the delay to your router and tunes limits on uploads and large downloads",
+            },
+            {
+                ja: "macOS 内蔵の pf と dummynet を使い、アプリを問わず適用",
+                en: "Works for every app using the pf and dummynet built into macOS",
+            },
+            {
+                ja: "自動調整・オフ・固定上限の切り替えと、直近5分のグラフ表示",
+                en: "Automatic, off, or fixed-limit modes with a graph of the last 5 minutes",
+            },
+            {
+                ja: "使用データは同意した場合のみ送信し、いつでもオフにできる",
+                en: "Usage data is sent only with consent and can be turned off anytime",
+            },
+            {
+                ja: "Sparkle によるアプリ内アップデート",
+                en: "In-app updates via Sparkle",
+            },
+        ],
+        thumbnail: "/works/pacerill.webp",
+        thumbnailEn: "/works/pacerill_en.webp",
+        kind: "personal",
+        category: "app",
+    },
+    {
         id: "xaeronav",
         title: "XaeroNav",
         description: {
@@ -536,7 +636,7 @@ export function projectHasMedia(project: Project): boolean {
     return project.thumbnail.startsWith("/works/");
 }
 
-const personalProjectOrder = ["live-wallpaper", "ceyrad", "curstyle"];
+const personalProjectOrder = ["live-wallpaper", "ceyrad", "curstyle", "dockmorph", "pacerill"];
 export const personalProjects = projects
     .filter((project) => project.kind === "personal")
     .sort((a, b) => {
