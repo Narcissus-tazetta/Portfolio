@@ -174,13 +174,12 @@ export default function HeroPathfinding() {
             }
         };
 
-        const renderStatic = () => {
+        const solve = () => {
             reset();
             if (search) {
                 runSearch(search);
                 pathProgress = search.path.length;
             }
-            draw();
         };
 
         const tick = () => {
@@ -214,12 +213,14 @@ export default function HeroPathfinding() {
                 return;
             }
 
+            // Walls alone are nearly invisible, so an unsolved first board reads as
+            // empty space for seconds; open on a solved board and loop from there.
+            solve();
             if (getReducedMotionPreference()) {
-                renderStatic();
+                draw();
                 return;
             }
 
-            reset();
             start();
         };
 

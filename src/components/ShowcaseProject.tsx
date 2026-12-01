@@ -15,7 +15,7 @@ export default function ShowcaseProject({ project, entry }: { project: Project; 
         <article className={`case-study case-study--${entry.tone}`}>
             <div className="case-meta micro-label"><span>/{entry.number}</span><span>{entry.discipline}</span><span>{t(project.kind === "personal" ? { ja: "個人開発", en: "Personal project" } : { ja: "依頼制作", en: "Commissioned" })}</span></div>
             <Link to={`/works/${project.id}`} className="case-stage group" onMouseEnter={() => setActive(true)} onMouseLeave={() => setActive(false)} onFocus={() => setActive(true)} onBlur={() => setActive(false)} aria-label={`${project.title} — ${t({ja: "作品の詳細", en: "Project details"})}`}>
-                <div className="case-stage-title" aria-hidden="true"><span className="micro-label">{entry.number} / Selected project</span><span>{project.title}</span></div>
+                <div className="case-stage-title" aria-hidden="true"><span>{project.title}</span></div>
                 <div className="case-screen"><ProjectMedia project={project} imageAlt={projectImageAlt(project, t(project.description))} active={active} /></div>
                 <span className="case-view"><ArrowUpRight size={23} aria-hidden="true" /><span>{t({ja: "詳しく見る", en: "Explore"})}</span></span>
                 <span className="case-stage-foot micro-label">{entry.detail}</span>

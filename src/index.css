@@ -331,7 +331,9 @@ html.theme-wipe-transition--to-dark::view-transition-new(root) {
 }
 .accent-purple { --electric: #a38bc5; }
 html { scroll-padding-top: 6rem; }
-body { overflow-wrap: break-word; }
+/* auto-phrase keeps Japanese phrases intact (only takes effect under lang="ja"). */
+body { overflow-wrap: break-word; word-break: auto-phrase; }
+p { text-wrap: pretty; }
 .site-shell { width: min(100% - 7rem, 1400px); margin-inline: auto; }
 .micro-label { font-family: "JetBrains Mono", monospace; font-size: .6875rem; line-height: 1.65; letter-spacing: .035em; font-weight: 400; text-transform: uppercase; }
 .heading-period { color: var(--accent); }
@@ -383,7 +385,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .case-stage { display: block; position: relative; isolation: isolate; min-height: 520px; overflow: hidden; color: #edf1ed; background: #202438; padding: 3rem; }
 .case-stage::before { content: ""; position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(ellipse at 70% 100%, #778bcc44, transparent 65%); }
 .case-stage-title { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1rem; }
-.case-stage-title > .micro-label { color: #c6c7de; }
 .case-stage-title > :last-child { font-size: clamp(2rem, 4.5vw, 4.5rem); line-height: 1; letter-spacing: -.065em; font-weight: 400; }
 .case-screen { position: relative; width: 76%; margin: 2rem 0 -10rem auto; transform: perspective(1200px) rotateY(-9deg) rotateX(6deg) rotateZ(-3deg); transition: transform 900ms var(--ease-out); box-shadow: 0 30px 70px #0007; border: 1px solid #ffffff26; border-radius: 8px; overflow: hidden; }
 .case-screen > div { background: #10121c; }
@@ -429,7 +430,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .about-chapter { padding-block: 8rem; }
 .about-editorial { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8rem; align-items: center; }
 .about-photo { position: relative; padding: 1.5rem 1.5rem 3.5rem; background: color-mix(in srgb, var(--foreground) 6%, var(--page)); transform: rotate(-4deg); }
-.editorial-portrait { width: 100%; height: 380px; object-fit: cover; filter: saturate(.6); }
+.editorial-portrait { width: 100%; height: 380px; object-fit: cover; filter: saturate(.8); }
 .photo-caption { position: absolute; bottom: 1rem; left: 1.5rem; color: var(--subtle); font-size: .625rem; }
 .about-editorial h2 { font-size: clamp(3rem, 4.7vw, 5rem); }
 .about-editorial-copy > p:not(.micro-label) { font-size: 1rem; line-height: 2; white-space: pre-line; margin-top: 2rem; }
@@ -506,12 +507,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .case-meta { gap: .8rem; font-size: .5625rem; }
   .case-stage { padding: 1.5rem; min-height: 350px; }
   .case-stage-title { gap: .75rem; }
-  .case-stage-title > .micro-label { font-size: .5625rem; }
   .case-stage-title > :last-child { font-size: 2.2rem; }
   .case-screen { width: 103%; margin: 2rem -2.5rem -5rem auto; }
   .case-study--forest .case-screen, .case-study--violet .case-screen { width: 90%; margin: 1.5rem -2rem -9rem auto; }
   .case-study--sand .case-screen { width: 105%; }
-  .case-view { width: 60px; height: 60px; left: 1rem; bottom: 1rem; gap: .3rem; font-size: .5625rem; }
+  /* At this width the screenshot fills the lower card, so the button moves beside the title. */
+  .case-view { width: 44px; height: 44px; inset: 1.25rem 1.25rem auto auto; }
+  .case-view > span { display: none; }
   .case-view svg { width: 18px; height: 18px; }
   .case-stage-foot { display: none; }
   .case-story { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.5rem; }
