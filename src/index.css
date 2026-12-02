@@ -515,6 +515,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .case-view { width: 44px; height: 44px; inset: 1.25rem 1.25rem auto auto; }
   .case-view > span { display: none; }
   .case-view svg { width: 18px; height: 18px; }
+  /* The thumbnail spans the card width here, so the arrow gets its own strip below it instead of covering the image. */
+  .work-image { padding-bottom: 4rem; }
+  .work-open { width: 40px; height: 40px; bottom: .75rem; right: 1rem; }
+  .work-open svg { width: 20px; height: 20px; }
   .case-stage-foot { display: none; }
   .case-story { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.5rem; }
   .case-story h3 { font-size: 1.4rem; }
