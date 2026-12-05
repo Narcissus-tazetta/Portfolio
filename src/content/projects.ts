@@ -635,20 +635,3 @@ export function getProjectById(id: string): Project | undefined {
 export function projectHasMedia(project: Project): boolean {
     return project.thumbnail.startsWith("/works/");
 }
-
-const personalProjectOrder = ["live-wallpaper", "ceyrad", "curstyle", "dockmorph", "pacerill"];
-export const personalProjects = projects
-    .filter((project) => project.kind === "personal")
-    .sort((a, b) => {
-        const aIndex = personalProjectOrder.indexOf(a.id);
-        const bIndex = personalProjectOrder.indexOf(b.id);
-        if (aIndex === -1 && bIndex === -1) return 0;
-        if (aIndex === -1) return 1;
-        if (bIndex === -1) return -1;
-        return aIndex - bIndex;
-    });
-export const commissionedProjects = projects.filter((project) => project.kind === "commissioned");
-
-export const homeHighlights = ["live-wallpaper", "xaeronav"]
-    .map((id) => projects.find((project) => project.id === id))
-    .filter((project): project is Project => project !== undefined);

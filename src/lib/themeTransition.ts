@@ -2,8 +2,6 @@ import { getReducedMotionPreference } from "./subscribeSystemTheme";
 
 type ResolvedTheme = "light" | "dark";
 
-const THEME_WIPE_MS = 880;
-
 function applyResolvedTheme(resolved: ResolvedTheme) {
     document.documentElement.classList.remove("light", "dark");
     document.documentElement.classList.add(resolved);
@@ -34,4 +32,4 @@ export function applyThemeToDom(resolved: ResolvedTheme, animate = false) {
     });
 }
 
-export { applyResolvedTheme, THEME_WIPE_MS };
+export { applyResolvedTheme };
