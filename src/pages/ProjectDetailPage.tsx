@@ -7,7 +7,7 @@ import { projectDetailLabels } from "../content/projectDetail";
 import { getProjectById, projects } from "../content/projects";
 import { showcase } from "../content/showcase";
 import { site } from "../content/profile";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { projectImageAlt } from "../lib/projectImageAlt";
 

@@ -4,7 +4,7 @@ import { showcase } from "../content/showcase";
 import { sectionLabels } from "../content/profile";
 import type { ProjectCategory } from "../content/types";
 import WorkHighlight from "../components/WorkHighlight";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 
 const filters = [

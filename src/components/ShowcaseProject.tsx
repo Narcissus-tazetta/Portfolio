@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Project } from "../content/types";
 import type { showcase } from "../content/showcase";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { projectImageAlt } from "../lib/projectImageAlt";
 import ProjectMedia from "./ProjectMedia";
 

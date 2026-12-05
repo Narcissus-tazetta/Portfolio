@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projectImageAlt } from "../lib/projectImageAlt";
 import type { Project } from "../content/types";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import ProjectMedia from "./ProjectMedia";
 
 export default function WorkHighlight({ project }: { project: Project }) {

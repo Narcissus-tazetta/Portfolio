@@ -1,16 +1,15 @@
-import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { useSystemTheme } from "../hooks/useSystemTheme";
 import {
     consumeThemeApplyOptions,
-    getSystemTheme,
     syncPreferencesToDOM,
     syncResolvedTheme,
     usePreferencesStore,
 } from "../stores/portfolioStore";
-import { subscribeSystemTheme } from "../lib/subscribeSystemTheme";
 
 export default function PreferencesSync() {
     const theme = usePreferencesStore((state) => state.theme);
-    const systemTheme = useSyncExternalStore(subscribeSystemTheme, getSystemTheme, () => "dark" as const);
+    const systemTheme = useSystemTheme();
 
     useLayoutEffect(() => {
         syncPreferencesToDOM();

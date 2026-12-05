@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { site } from "../content/profile";
 import { uiLabels } from "../content/ui";
 import type { LocalizedText } from "../content/types";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "./useLanguage";
 import { assetUrl } from "../lib/assetUrl";
 
 type DocumentMetaInput = {

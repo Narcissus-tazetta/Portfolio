@@ -7,7 +7,7 @@ import ShowcaseProject from "../components/ShowcaseProject";
 import { projects } from "../content/projects";
 import { capabilities, showcase } from "../content/showcase";
 import { profile, site } from "../content/profile";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 
 export default function HomePage() {

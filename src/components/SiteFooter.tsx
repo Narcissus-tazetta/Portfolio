@@ -4,7 +4,7 @@ import { commitUrl, siteUpdates, updatesLabels } from "../content/updates";
 import { contactPage } from "../content/contact";
 import { profile, social } from "../content/profile";
 import { uiLabels } from "../content/ui";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 
 export default function SiteFooter() {
     const { t } = useLanguage();

@@ -27,7 +27,7 @@ bun run dev
 src/
   components/     UI（Navbar, WorkHighlight, SiteFooter など）
   content/        文言・作品・ナビ・更新履歴（JA/EN）
-  contexts/       Zustand を使うフック
+  hooks/          言語・テーマなどのフック
   pages/          各ページ
   stores/         Zustand（設定 + UI）
   lib/            assetUrl, initialLoader など

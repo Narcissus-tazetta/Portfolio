@@ -3,7 +3,7 @@ import GithubIcon from "../components/icons/GithubIcon";
 import { contactPage } from "../content/contact";
 import { social } from "../content/profile";
 import { uiLabels } from "../content/ui";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 
 export default function ContactPage() {

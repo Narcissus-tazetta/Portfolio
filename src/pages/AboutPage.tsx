@@ -6,7 +6,7 @@ import AboutBuildItemRow from "../components/AboutBuildItemRow";
 import TechStackTag from "../components/TechStackTag";
 import { aboutPage } from "../content/about";
 import { profile } from "../content/profile";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 
 export default function AboutPage() {

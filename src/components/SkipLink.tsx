@@ -1,5 +1,5 @@
 import { uiLabels } from "../content/ui";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 
 export function SkipLink() {
     const { t } = useLanguage();

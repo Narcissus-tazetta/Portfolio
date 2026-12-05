@@ -1,6 +1,5 @@
+import type { ResolvedTheme } from "../stores/portfolioStore";
 import { getReducedMotionPreference } from "./subscribeSystemTheme";
-
-type ResolvedTheme = "light" | "dark";
 
 function applyResolvedTheme(resolved: ResolvedTheme) {
     document.documentElement.classList.remove("light", "dark");

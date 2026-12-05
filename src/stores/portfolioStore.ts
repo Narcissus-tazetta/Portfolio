@@ -13,15 +13,11 @@ const LEGACY_LANGUAGE_KEY = "portfolio-language";
 const LEGACY_THEME_KEY = "portfolio-theme";
 const LEGACY_ACCENT_KEY = "portfolio-accent-purple";
 
-type ThemeApplyOptions = {
+export type TransitionOptions = {
     animate?: boolean;
 };
 
-type LanguageApplyOptions = {
-    animate?: boolean;
-};
-
-let pendingThemeApplyOptions: ThemeApplyOptions | undefined;
+let pendingThemeApplyOptions: TransitionOptions | undefined;
 
 function isLanguage(value: unknown): value is Language {
     return value === "ja" || value === "en";
@@ -108,7 +104,7 @@ export function resolveTheme(theme: Theme, systemTheme: ResolvedTheme = getSyste
     return theme === "system" ? systemTheme : theme;
 }
 
-export function consumeThemeApplyOptions(): ThemeApplyOptions | undefined {
+export function consumeThemeApplyOptions(): TransitionOptions | undefined {
     const options = pendingThemeApplyOptions;
     pendingThemeApplyOptions = undefined;
     return options;
@@ -118,8 +114,8 @@ interface PreferencesState {
     language: Language;
     theme: Theme;
     accentPurple: boolean;
-    setLanguage: (language: Language, options?: LanguageApplyOptions) => void;
-    setTheme: (theme: Theme, options?: ThemeApplyOptions) => void;
+    setLanguage: (language: Language, options?: TransitionOptions) => void;
+    setTheme: (theme: Theme, options?: TransitionOptions) => void;
     toggleAccentPurple: () => void;
 }
 
@@ -213,6 +209,6 @@ export function syncPreferencesToDOM() {
     applyAccentPurple(state.accentPurple);
 }
 
-export function syncResolvedTheme(theme: Theme, systemTheme: ResolvedTheme, options?: ThemeApplyOptions) {
+export function syncResolvedTheme(theme: Theme, systemTheme: ResolvedTheme, options?: TransitionOptions) {
     applyThemeToDom(resolveTheme(theme, systemTheme), options?.animate ?? false);
 }

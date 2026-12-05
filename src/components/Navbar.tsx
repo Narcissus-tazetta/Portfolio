@@ -7,10 +7,12 @@ import { navigation } from "../content/navigation";
 import { projects } from "../content/projects";
 import { profile, social } from "../content/profile";
 import { uiLabels } from "../content/ui";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { useLogoAccentToggle } from "../hooks/useLogoAccentToggle";
 
-const desktopNavigation = [navigation[2], navigation[1], navigation[3]];
+const desktopNavigation = ["/works", "/about", "/contact"].flatMap((path) =>
+    navigation.filter((item) => item.path === path),
+);
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
