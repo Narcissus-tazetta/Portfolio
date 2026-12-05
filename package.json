@@ -10,6 +10,8 @@
         "tsc": "bunx tsc --noEmit",
         "lint": "bunx oxlint",
         "lint:fix": "bunx oxlint --fix",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check",
         "prepare": "husky install"
     },
     "dependencies": {
@@ -28,6 +30,7 @@
         "autoprefixer": "^10.6.1",
         "husky": "^9.1.7",
         "lint-staged": "^17.6.0",
+        "oxfmt": "^0.81.0",
         "oxlint": "^1.87.0",
         "oxlint-tsgolint": "^0.23.0",
         "postcss": "^8.5.29",
@@ -37,7 +40,11 @@
     },
     "lint-staged": {
         "*.{ts,tsx,js,jsx}": [
-            "bunx oxlint --fix"
+            "bunx oxlint --fix",
+            "bunx oxfmt"
+        ],
+        "*.{css,json}": [
+            "bunx oxfmt"
         ]
     }
 }

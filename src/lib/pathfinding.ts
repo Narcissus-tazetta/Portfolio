@@ -46,8 +46,16 @@ export function createGrid(cols: number, rows: number): Grid {
         const centreY = randomInt(rows);
         const radius = 1.4 + Math.random() * (Math.min(cols, rows) / 5);
 
-        for (let y = Math.max(0, Math.floor(centreY - radius)); y <= Math.min(rows - 1, Math.ceil(centreY + radius)); y += 1) {
-            for (let x = Math.max(0, Math.floor(centreX - radius)); x <= Math.min(cols - 1, Math.ceil(centreX + radius)); x += 1) {
+        for (
+            let y = Math.max(0, Math.floor(centreY - radius));
+            y <= Math.min(rows - 1, Math.ceil(centreY + radius));
+            y += 1
+        ) {
+            for (
+                let x = Math.max(0, Math.floor(centreX - radius));
+                x <= Math.min(cols - 1, Math.ceil(centreX + radius));
+                x += 1
+            ) {
                 const dx = x - centreX;
                 const dy = (y - centreY) * 1.35;
                 if (dx * dx + dy * dy <= radius * radius) {

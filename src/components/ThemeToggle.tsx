@@ -1,10 +1,10 @@
 import { Moon, Sun } from "lucide-react";
 import { uiLabels } from "../content/ui";
-import { useLanguage } from "../contexts/LanguageContext";
-import { useTheme } from "../contexts/ThemeContext";
+import { useLanguage } from "../hooks/useLanguage";
+import { useTheme } from "../hooks/useTheme";
 import type { ResolvedTheme } from "../stores/portfolioStore";
 
-function oppositeTheme(resolved: ResolvedTheme): "light" | "dark" {
+function oppositeTheme(resolved: ResolvedTheme): ResolvedTheme {
     return resolved === "dark" ? "light" : "dark";
 }
 

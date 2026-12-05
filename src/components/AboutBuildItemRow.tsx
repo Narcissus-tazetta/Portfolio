@@ -1,6 +1,6 @@
 import { AppWindow, Bot, Monitor, Pickaxe, Puzzle, type LucideIcon } from "lucide-react";
 import type { AboutBuildItem } from "../content/about";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 
 const categoryIcons: Record<AboutBuildItem["id"], LucideIcon> = {
     web: AppWindow,

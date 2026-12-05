@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useAccent } from "../contexts/AccentContext";
+import { useAccent } from "./useAccent";
 
 export const LOGO_CLICKS_REQUIRED = 3;
 export const LOGO_CLICK_RESET_MS = 1200;

@@ -1,8 +1,5 @@
+import type { ResolvedTheme } from "../stores/portfolioStore";
 import { getReducedMotionPreference } from "./subscribeSystemTheme";
-
-type ResolvedTheme = "light" | "dark";
-
-const THEME_WIPE_MS = 880;
 
 function applyResolvedTheme(resolved: ResolvedTheme) {
     document.documentElement.classList.remove("light", "dark");
@@ -34,4 +31,4 @@ export function applyThemeToDom(resolved: ResolvedTheme, animate = false) {
     });
 }
 
-export { applyResolvedTheme, THEME_WIPE_MS };
+export { applyResolvedTheme };

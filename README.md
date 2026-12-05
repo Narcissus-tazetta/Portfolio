@@ -17,6 +17,7 @@ bun run dev
 | `bun run preview` | ビルド結果のプレビュー |
 | `bun run tsc`     | 型チェック             |
 | `bun run lint`    | Oxlint                 |
+| `bun run format`  | oxfmt で整形           |
 
 ローダーのプレビュー: URL に `?loaderMs=3000` を付ける。
 
@@ -26,7 +27,7 @@ bun run dev
 src/
   components/     UI（Navbar, WorkHighlight, SiteFooter など）
   content/        文言・作品・ナビ・更新履歴（JA/EN）
-  contexts/       Zustand を使うフック
+  hooks/          言語・テーマなどのフック
   pages/          各ページ
   stores/         Zustand（設定 + UI）
   lib/            assetUrl, initialLoader など

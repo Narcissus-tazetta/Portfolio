@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { projectHasMedia } from "../content/projects";
 import type { Project } from "../content/types";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "../hooks/useLanguage";
 import { assetUrl } from "../lib/assetUrl";
 import { getReducedMotionPreference, subscribeReducedMotion } from "../lib/subscribeSystemTheme";
 import ProjectCategoryIcon from "./ProjectCategoryIcon";
