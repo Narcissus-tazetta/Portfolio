@@ -146,7 +146,10 @@ function prerenderRoutesPlugin(): Plugin {
 
                 for (const route of routes) {
                     const body = await renderRoute(route.path ? `/${route.path}/` : "/");
-                    const html = renderHead(template, route).replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+                    const html = renderHead(template, route).replace(
+                        '<div id="root"></div>',
+                        () => `<div id="root">${body}</div>`,
+                    );
                     const target = route.path ? join(distDir, route.path, "index.html") : indexPath;
                     mkdirSync(dirname(target), { recursive: true });
                     writeFileSync(target, html);

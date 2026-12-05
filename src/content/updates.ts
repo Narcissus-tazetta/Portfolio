@@ -87,7 +87,7 @@ export const siteUpdates: SiteUpdate[] = [
         commit: "8513a0a2dbb795175f2c1063c56911d7e390a36a",
         message: {
             ja: "About の「作っているもの」に Minecraft Mod を追加",
-            en: "Added Minecraft Mods to the About \"What I build\" list",
+            en: 'Added Minecraft Mods to the About "What I build" list',
         },
     },
     {

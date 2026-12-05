@@ -25,9 +25,7 @@ function upsertMeta(name: string, content: string, attribute: "name" | "property
 }
 
 function upsertLink(rel: string, href: string, hreflang?: string) {
-    const selector = hreflang
-        ? `link[rel="${rel}"][hreflang="${hreflang}"]`
-        : `link[rel="${rel}"]:not([hreflang])`;
+    const selector = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]:not([hreflang])`;
     let element = document.querySelector<HTMLLinkElement>(selector);
 
     if (!element) {

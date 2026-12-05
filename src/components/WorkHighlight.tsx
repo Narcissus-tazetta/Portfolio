@@ -24,12 +24,20 @@ export default function WorkHighlight({ project }: { project: Project }) {
         <>
             <div className="work-image">
                 <ProjectMedia project={project} imageAlt={imageAlt} active={isHovered} />
-                <span className="work-open" aria-hidden="true"><ArrowUpRight size={24} /></span>
+                <span className="work-open" aria-hidden="true">
+                    <ArrowUpRight size={24} />
+                </span>
             </div>
             <article className="work-copy">
                 <div className="work-topline micro-label">
                     <span>{project.tags.slice(0, 2).join(" / ")}</span>
-                    <span>{t(project.kind === "personal" ? { ja: "個人開発", en: "Personal" } : { ja: "依頼制作", en: "Commissioned" })}</span>
+                    <span>
+                        {t(
+                            project.kind === "personal"
+                                ? { ja: "個人開発", en: "Personal" }
+                                : { ja: "依頼制作", en: "Commissioned" },
+                        )}
+                    </span>
                 </div>
                 <h3>{project.title}</h3>
                 <p className="work-description">{t(project.description)}</p>

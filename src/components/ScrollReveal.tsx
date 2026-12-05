@@ -25,11 +25,7 @@ export default function ScrollReveal({
     as: Tag = "div",
 }: ScrollRevealProps) {
     const ref = useRef<HTMLElement>(null);
-    const prefersReducedMotion = useSyncExternalStore(
-        subscribeReducedMotion,
-        getReducedMotionPreference,
-        () => false,
-    );
+    const prefersReducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotionPreference, () => false);
     const [visible, setVisible] = useState(prefersReducedMotion);
 
     useEffect(() => {
@@ -47,9 +43,7 @@ export default function ScrollReveal({
     }, [prefersReducedMotion]);
 
     const delayMs = Math.min(staggerIndex * staggerMs, MAX_STAGGER_MS);
-    const style = (
-        visible ? { "--scroll-reveal-delay": `${delayMs}ms` } : {}
-    ) as CSSProperties;
+    const style = (visible ? { "--scroll-reveal-delay": `${delayMs}ms` } : {}) as CSSProperties;
 
     return (
         <Tag

@@ -17,6 +17,7 @@ bun run dev
 | `bun run preview` | ビルド結果のプレビュー |
 | `bun run tsc`     | 型チェック             |
 | `bun run lint`    | Oxlint                 |
+| `bun run format`  | oxfmt で整形           |
 
 ローダーのプレビュー: URL に `?loaderMs=3000` を付ける。
 
