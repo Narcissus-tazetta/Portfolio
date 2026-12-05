@@ -9,9 +9,6 @@ export type Theme = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
 
 const PERSIST_KEY = "portfolio-preferences";
-const LEGACY_LANGUAGE_KEY = "portfolio-language";
-const LEGACY_THEME_KEY = "portfolio-theme";
-const LEGACY_ACCENT_KEY = "portfolio-accent-purple";
 
 export type TransitionOptions = {
     animate?: boolean;
@@ -23,69 +20,13 @@ function isLanguage(value: unknown): value is Language {
     return value === "ja" || value === "en";
 }
 
-function getDefaultLanguage(): Language {
-    return "en";
-}
-
 function isTheme(value: unknown): value is Theme {
     return value === "light" || value === "dark" || value === "system";
-}
-
-function readPersistedState(): { language: Language; theme: Theme; accentPurple: boolean } | null {
-    try {
-        const raw = localStorage.getItem(PERSIST_KEY);
-        if (!raw) {
-            return null;
-        }
-
-        const parsed = JSON.parse(raw) as { state?: { language?: unknown; theme?: unknown; accentPurple?: unknown } };
-        const state = parsed.state;
-        if (!state) {
-            return null;
-        }
-
-        return {
-            language: isLanguage(state.language) ? state.language : getDefaultLanguage(),
-            theme: isTheme(state.theme) ? state.theme : "system",
-            accentPurple: Boolean(state.accentPurple),
-        };
-    } catch {
-        return null;
-    }
-}
-
-function readLegacyState(): { language: Language; theme: Theme; accentPurple: boolean } {
-    const language = localStorage.getItem(LEGACY_LANGUAGE_KEY);
-    const theme = localStorage.getItem(LEGACY_THEME_KEY);
-
-    return {
-        language: isLanguage(language) ? language : getDefaultLanguage(),
-        theme: isTheme(theme) ? theme : "system",
-        accentPurple: localStorage.getItem(LEGACY_ACCENT_KEY) === "1",
-    };
 }
 
 function readLanguageFromUrl(): Language | null {
     const requested = new URLSearchParams(window.location.search).get("lang");
     return isLanguage(requested) ? requested : null;
-}
-
-function readInitialPreferences() {
-    // The build-time prerender evaluates this module in Node, where no browser storage exists.
-    if (typeof window === "undefined") {
-        return { language: getDefaultLanguage(), theme: "system" as Theme, accentPurple: false };
-    }
-
-    const preferences = readPersistedState() ?? readLegacyState();
-    const requested = readLanguageFromUrl();
-
-    return requested ? { ...preferences, language: requested } : preferences;
-}
-
-function clearLegacyPreferenceKeys() {
-    localStorage.removeItem(LEGACY_LANGUAGE_KEY);
-    localStorage.removeItem(LEGACY_THEME_KEY);
-    localStorage.removeItem(LEGACY_ACCENT_KEY);
 }
 
 function applyLanguage(language: Language) {
@@ -119,14 +60,12 @@ interface PreferencesState {
     toggleAccentPurple: () => void;
 }
 
-const initialPreferences = readInitialPreferences();
-
 export const usePreferencesStore = create<PreferencesState>()(
     persist(
         (set) => ({
-            language: initialPreferences.language,
-            theme: initialPreferences.theme,
-            accentPurple: initialPreferences.accentPurple,
+            language: "en",
+            theme: "system",
+            accentPurple: false,
             setLanguage: (language, options) => {
                 const currentLanguage = usePreferencesStore.getState().language;
                 if (language === currentLanguage) {
@@ -165,15 +104,19 @@ export const usePreferencesStore = create<PreferencesState>()(
             // A ?lang= link states the visitor's intent for this visit, so it has
             // to survive rehydration from a previously stored preference.
             merge: (persisted, current) => {
-                const merged = { ...current, ...(persisted as Partial<PreferencesState>) };
-                const requested = readLanguageFromUrl();
+                const stored = (persisted ?? {}) as Partial<Record<keyof PreferencesState, unknown>>;
 
-                return requested ? { ...merged, language: requested } : merged;
+                return {
+                    ...current,
+                    language:
+                        readLanguageFromUrl() ?? (isLanguage(stored.language) ? stored.language : current.language),
+                    theme: isTheme(stored.theme) ? stored.theme : current.theme,
+                    accentPurple: Boolean(stored.accentPurple),
+                };
             },
-            onRehydrateStorage: () => (state) => {
-                clearLegacyPreferenceKeys();
-
+            onRehydrateStorage: () => (state, error) => {
                 if (!state) {
+                    console.error("Failed to restore stored preferences", error);
                     return;
                 }
 

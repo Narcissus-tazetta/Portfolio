@@ -44,14 +44,7 @@
                     var theme =
                         state && (state.theme === "light" || state.theme === "dark" || state.theme === "system")
                             ? state.theme
-                            : null;
-                    if (!theme) {
-                        var legacyTheme = localStorage.getItem("portfolio-theme");
-                        theme =
-                            legacyTheme === "light" || legacyTheme === "dark" || legacyTheme === "system"
-                                ? legacyTheme
-                                : "system";
-                    }
+                            : "system";
                     var resolved =
                         theme === "system"
                             ? window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -66,17 +59,9 @@
                             ? requested
                             : state && (state.language === "en" || state.language === "ja")
                               ? state.language
-                              : null;
-                    if (language === null) {
-                        var legacyLanguage = localStorage.getItem("portfolio-language");
-                        if (legacyLanguage === "en" || legacyLanguage === "ja") {
-                            language = legacyLanguage;
-                        } else {
-                            language = "en";
-                        }
-                    }
+                              : "en";
                     document.documentElement.lang = language;
-                    var accentPurple = state ? Boolean(state.accentPurple) : localStorage.getItem("portfolio-accent-purple") === "1";
+                    var accentPurple = Boolean(state && state.accentPurple);
                     if (accentPurple) {
                         document.documentElement.classList.add("accent-purple");
                     }
