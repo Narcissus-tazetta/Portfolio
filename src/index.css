@@ -818,11 +818,43 @@ html.theme-wipe-transition--to-dark::view-transition-new(root) {
     letter-spacing: 0.06em;
 }
 
-/* The file tree keeps its natural height; the timeline takes whatever is left and scrolls. */
+/* The tree and an open timeline split the height by --tree-share and scroll on their own.
+   Grow factors under 1 leave free space unused, so the shares are percentages, not fractions. */
 .sidebar__tree {
-    flex: 0 1 auto;
-    min-height: 120px;
+    flex: var(--tree-share, 50) 1 0;
+    min-height: 0;
     overflow: auto;
+}
+
+.sidebar__sash {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    height: 0;
+}
+
+/* A 0-height element keeps the layout untouched; the pseudo-element is the grab area over the section border. */
+.sidebar__sash::after {
+    content: "";
+    position: absolute;
+    inset: -2px 0;
+    cursor: row-resize;
+    touch-action: none;
+    transition: background-color 100ms ease 300ms;
+}
+
+.sidebar__sash:hover::after,
+.sidebar__sash--active::after,
+.sidebar__sash:focus-visible::after {
+    background: var(--accent);
+}
+
+.sidebar__sash:focus-visible {
+    outline: none;
+}
+
+.sidebar__sash--active::after {
+    transition: none;
 }
 
 .tree__root {
@@ -906,7 +938,7 @@ html.theme-wipe-transition--to-dark::view-transition-new(root) {
 .sidebar-section {
     display: flex;
     flex-direction: column;
-    flex: 1 1 0;
+    flex: calc(100 - var(--tree-share, 50)) 1 0;
     min-height: 23px;
     border-top: 1px solid var(--border);
 }
