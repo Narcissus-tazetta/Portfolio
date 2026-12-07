@@ -16,6 +16,9 @@ type ProjectMediaProps = {
     className?: string;
     loading?: "lazy" | "eager";
     active?: boolean;
+    /** Overrides the project's own box, for grids that need every tile the same shape. */
+    aspectRatio?: string;
+    fit?: "cover" | "contain";
 };
 
 export default function ProjectMedia({
@@ -24,6 +27,8 @@ export default function ProjectMedia({
     className = "",
     loading = "lazy",
     active,
+    aspectRatio,
+    fit,
 }: ProjectMediaProps) {
     const { language } = useLanguage();
     const [localActive, setLocalActive] = useState(false);
@@ -34,7 +39,8 @@ export default function ProjectMedia({
     const useLocalPointer = active === undefined;
 
     const hasMedia = projectHasMedia(project);
-    const objectClass = project.thumbnailFit === "cover" ? "object-cover" : "object-contain";
+    const objectClass = (fit ?? project.thumbnailFit) === "cover" ? "object-cover" : "object-contain";
+    const boxAspect = aspectRatio ?? project.thumbnailAspect ?? "800 / 523";
     const posterSrc = assetUrl(language === "en" && project.thumbnailEn ? project.thumbnailEn : project.thumbnail);
     const animatedSrc =
         project.animateOnHover && project.thumbnailAnimated ? assetUrl(project.thumbnailAnimated) : null;
@@ -66,14 +72,11 @@ export default function ProjectMedia({
         video.currentTime = 0;
     }, [isActive, animatedIsVideo]);
 
-    const mediaClassName = `relative overflow-hidden bg-surface ${className}`.trim();
+    const mediaClassName = `project-media relative overflow-hidden ${className}`.trim();
 
     if (!hasMedia) {
         return (
-            <div
-                className={`${mediaClassName} flex items-center justify-center`}
-                style={{ aspectRatio: project.thumbnailAspect ?? "800 / 523" }}
-            >
+            <div className={`${mediaClassName} flex items-center justify-center`} style={{ aspectRatio: boxAspect }}>
                 <ProjectCategoryIcon category={project.category} />
             </div>
         );
@@ -82,7 +85,7 @@ export default function ProjectMedia({
     return (
         <div
             className={mediaClassName}
-            style={{ aspectRatio: project.thumbnailAspect ?? "800 / 523" }}
+            style={{ aspectRatio: boxAspect }}
             onMouseEnter={useLocalPointer ? () => setLocalActive(true) : undefined}
             onMouseLeave={useLocalPointer ? () => setLocalActive(false) : undefined}
         >

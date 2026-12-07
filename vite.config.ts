@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import type { LocalizedText, Project } from "./src/content/types";
 
 type RouteMeta = {
+    noindex?: boolean;
     path: string;
     title: string;
     description: string;
@@ -51,6 +52,11 @@ function renderHead(template: string, route: RouteMeta) {
     html = replaceMetaContent(html, "name", "twitter:description", route.description);
     html = replaceMetaContent(html, "name", "twitter:image", imageUrl);
 
+    // The demo frame shows another site's content, so the page itself is not worth listing.
+    if (route.noindex) {
+        html = html.replace("</head>", '    <meta name="robots" content="noindex" />\n    </head>');
+    }
+
     // The declared dimensions only describe og.png; a project thumbnail would advertise the wrong box.
     if (route.image !== "/og.png") {
         html = html.replace(/\s*<meta property="og:image:(?:width|height)" content="\d+" \/>/g, "");
@@ -77,6 +83,7 @@ async function collectRoutes(server: ViteDevServer): Promise<RouteMeta[]> {
     const { projects } = await server.ssrLoadModule("/src/content/projects.ts");
     const { aboutPage } = await server.ssrLoadModule("/src/content/about.ts");
     const { contactPage } = await server.ssrLoadModule("/src/content/contact.ts");
+    const { getWorkFile } = await server.ssrLoadModule("/src/content/workspace.ts");
 
     const en = (text: LocalizedText) => text.en;
     const withSuffix = (title: string) => (title.includes("Prason") ? title : `${title} — Prason`);
@@ -119,6 +126,16 @@ async function collectRoutes(server: ViteDevServer): Promise<RouteMeta[]> {
             description: en(project.description),
             image: project.thumbnailEn ?? project.thumbnail,
         });
+
+        if (project.links.demo && getWorkFile(project.id)?.embeddable) {
+            routes.push({
+                path: `works/${project.id}/preview`,
+                title: `${project.title} website — Prason`,
+                description: en(project.description),
+                image: project.thumbnailEn ?? project.thumbnail,
+                noindex: true,
+            });
+        }
     }
 
     return routes;

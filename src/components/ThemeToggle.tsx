@@ -18,7 +18,7 @@ export default function ThemeToggle() {
             type="button"
             aria-label={t(isDark ? uiLabels.switchToLight : uiLabels.switchToDark)}
             onClick={() => setTheme(oppositeTheme(resolvedTheme), { animate: true })}
-            className="theme-toggle text-muted transition-colors hover:text-foreground"
+            className="theme-toggle icon-button"
         >
             <span className="theme-toggle-icon relative inline-flex h-4 w-4" aria-hidden="true">
                 <Sun

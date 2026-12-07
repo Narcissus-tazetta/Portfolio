@@ -93,6 +93,11 @@ export function createSearch(cols: number, rows: number): Search {
     const grid = createGrid(cols, rows);
     const start = pickFreeCell(grid, 0, Math.max(1, Math.floor(cols * 0.18)));
     const goal = pickFreeCell(grid, Math.floor(cols * 0.78), cols);
+    return searchFrom(grid, start, goal);
+}
+
+/** A fresh search over an existing board, e.g. after walls were edited. */
+export function searchFrom(grid: Grid, start: number, goal: number): Search {
     const startNode: SearchNode = { index: start, g: 0, f: heuristic(grid, start, goal), parent: -1 };
 
     return {
@@ -101,7 +106,7 @@ export function createSearch(cols: number, rows: number): Search {
         goal,
         open: [startNode],
         best: new Map([[start, startNode]]),
-        closed: new Uint8Array(cols * rows),
+        closed: new Uint8Array(grid.cols * grid.rows),
         done: false,
         path: [],
     };

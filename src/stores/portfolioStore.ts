@@ -33,8 +33,20 @@ function applyLanguage(language: Language) {
     document.documentElement.lang = language;
 }
 
-function applyAccentPurple(accentPurple: boolean) {
-    document.documentElement.classList.toggle("accent-purple", accentPurple);
+// 0 is the default blue; 1–7 walk the rainbow from red to violet.
+export const ACCENT_STEPS = 7;
+
+function isAccentIndex(value: unknown): value is number {
+    return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= ACCENT_STEPS;
+}
+
+function applyAccent(accentIndex: number) {
+    if (accentIndex === 0) {
+        delete document.documentElement.dataset.accent;
+        return;
+    }
+
+    document.documentElement.dataset.accent = String(accentIndex);
 }
 
 export function getSystemTheme(): ResolvedTheme {
@@ -54,10 +66,11 @@ export function consumeThemeApplyOptions(): TransitionOptions | undefined {
 interface PreferencesState {
     language: Language;
     theme: Theme;
-    accentPurple: boolean;
+    accentIndex: number;
     setLanguage: (language: Language, options?: TransitionOptions) => void;
     setTheme: (theme: Theme, options?: TransitionOptions) => void;
-    toggleAccentPurple: () => void;
+    cycleAccent: () => void;
+    resetAccent: () => void;
 }
 
 export const usePreferencesStore = create<PreferencesState>()(
@@ -65,7 +78,7 @@ export const usePreferencesStore = create<PreferencesState>()(
         (set) => ({
             language: "en",
             theme: "system",
-            accentPurple: false,
+            accentIndex: 0,
             setLanguage: (language, options) => {
                 const currentLanguage = usePreferencesStore.getState().language;
                 if (language === currentLanguage) {
@@ -87,19 +100,23 @@ export const usePreferencesStore = create<PreferencesState>()(
                 pendingThemeApplyOptions = options;
                 set({ theme });
             },
-            toggleAccentPurple: () =>
+            cycleAccent: () =>
                 set((state) => {
-                    const accentPurple = !state.accentPurple;
-                    applyAccentPurple(accentPurple);
-                    return { accentPurple };
+                    const accentIndex = (state.accentIndex + 1) % (ACCENT_STEPS + 1);
+                    applyAccent(accentIndex);
+                    return { accentIndex };
                 }),
+            resetAccent: () => {
+                applyAccent(0);
+                set({ accentIndex: 0 });
+            },
         }),
         {
             name: PERSIST_KEY,
             partialize: (state) => ({
                 language: state.language,
                 theme: state.theme,
-                accentPurple: state.accentPurple,
+                accentIndex: state.accentIndex,
             }),
             // A ?lang= link states the visitor's intent for this visit, so it has
             // to survive rehydration from a previously stored preference.
@@ -111,7 +128,7 @@ export const usePreferencesStore = create<PreferencesState>()(
                     language:
                         readLanguageFromUrl() ?? (isLanguage(stored.language) ? stored.language : current.language),
                     theme: isTheme(stored.theme) ? stored.theme : current.theme,
-                    accentPurple: Boolean(stored.accentPurple),
+                    accentIndex: isAccentIndex(stored.accentIndex) ? stored.accentIndex : current.accentIndex,
                 };
             },
             onRehydrateStorage: () => (state, error) => {
@@ -121,7 +138,7 @@ export const usePreferencesStore = create<PreferencesState>()(
                 }
 
                 applyLanguage(state.language);
-                applyAccentPurple(state.accentPurple);
+                applyAccent(state.accentIndex);
                 applyThemeToDom(resolveTheme(state.theme));
             },
         },
@@ -135,21 +152,29 @@ export function translate(text: LocalizedText, language: Language): string {
 interface UiState {
     pageVisible: boolean;
     slowPageFade: boolean;
+    paletteOpen: boolean;
+    paletteQuery: string;
     setPageVisible: (visible: boolean) => void;
     setSlowPageFade: (slow: boolean) => void;
+    openPalette: (query?: string) => void;
+    closePalette: () => void;
 }
 
 export const useUiStore = create<UiState>((set) => ({
     pageVisible: true,
     slowPageFade: false,
+    paletteOpen: false,
+    paletteQuery: "",
     setPageVisible: (pageVisible) => set({ pageVisible }),
     setSlowPageFade: (slowPageFade) => set({ slowPageFade }),
+    openPalette: (paletteQuery = "") => set({ paletteOpen: true, paletteQuery }),
+    closePalette: () => set({ paletteOpen: false }),
 }));
 
 export function syncPreferencesToDOM() {
     const state = usePreferencesStore.getState();
     applyLanguage(state.language);
-    applyAccentPurple(state.accentPurple);
+    applyAccent(state.accentIndex);
 }
 
 export function syncResolvedTheme(theme: Theme, systemTheme: ResolvedTheme, options?: TransitionOptions) {

@@ -9,6 +9,8 @@ export type AboutBuildItem = {
 export type AboutSection = {
     title: LocalizedText;
     paragraphs?: LocalizedText[];
+    /** Rendered as a block quote in the Markdown preview. */
+    quote?: boolean;
     items?: AboutBuildItem[];
     tags?: string[];
 };
@@ -39,6 +41,7 @@ export const aboutPage = {
         },
         {
             title: { ja: "なぜ作るのか", en: "Why I build" } satisfies LocalizedText,
+            quote: true,
             paragraphs: [
                 {
                     ja: "誰かが「めんどくさい」と感じていることを、効率化して使いやすくするのが楽しくて、それが作り続ける理由です。",

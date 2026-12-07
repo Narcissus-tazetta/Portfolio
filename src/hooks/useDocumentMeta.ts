@@ -10,6 +10,7 @@ type DocumentMetaInput = {
     description?: LocalizedText;
     path?: string;
     image?: string;
+    noindex?: boolean;
 };
 
 function upsertMeta(name: string, content: string, attribute: "name" | "property" = "name") {
@@ -58,7 +59,13 @@ function buildImageUrl(image: string) {
     return `${origin}${assetUrl(image)}`;
 }
 
-export function useDocumentMeta({ title, description, path = "", image = "/og.png" }: DocumentMetaInput) {
+export function useDocumentMeta({
+    title,
+    description,
+    path = "",
+    image = "/og.png",
+    noindex = false,
+}: DocumentMetaInput) {
     const { language, t } = useLanguage();
     const suffix = t(uiLabels.titleSuffix);
     const pageTitle = t(title);
@@ -90,5 +97,13 @@ export function useDocumentMeta({ title, description, path = "", image = "/og.pn
         upsertLink("alternate", jaUrl, "ja");
         upsertLink("alternate", enUrl, "en");
         upsertLink("alternate", enUrl, "x-default");
-    }, [resolvedTitle, resolvedDescription, pageUrl, jaUrl, enUrl, imageUrl, language]);
+
+        // The prerendered file of a noindex page carries this tag, and client-side navigation
+        // away from it must take the tag off again.
+        if (noindex) {
+            upsertMeta("robots", "noindex");
+        } else {
+            document.querySelector('meta[name="robots"]')?.remove();
+        }
+    }, [resolvedTitle, resolvedDescription, pageUrl, jaUrl, enUrl, imageUrl, language, noindex]);
 }

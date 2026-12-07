@@ -573,7 +573,7 @@ export const projects: Project[] = [
             ja: "任務の消化忘れを自動で検知して通知",
             en: "Automatically flags missed missions before reset",
         },
-        techStack: ["Python", "GitHub Actions", "Discord Webhook"],
+        techStack: ["TypeScript", "Cloudflare Workers", "Discord Webhook"],
         thumbnail: "/works/zzz-discord-reminder.webp",
         kind: "personal",
         category: "bot",

@@ -33,7 +33,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Newsreader:ital,wght@1,400;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap"
         />
         <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
         <script>
@@ -61,9 +61,9 @@
                               ? state.language
                               : "en";
                     document.documentElement.lang = language;
-                    var accentPurple = Boolean(state && state.accentPurple);
-                    if (accentPurple) {
-                        document.documentElement.classList.add("accent-purple");
+                    var accent = state && state.accentIndex;
+                    if (typeof accent === "number" && accent >= 1 && accent <= 7) {
+                        document.documentElement.dataset.accent = String(accent);
                     }
                 } catch (error) {
                     document.documentElement.classList.add("dark");
@@ -91,11 +91,11 @@
             }
 
             html.dark #initial-loader {
-                background: #0c0d14;
+                background: #1f1f1f;
             }
 
             html.light #initial-loader {
-                background: #f6f5fa;
+                background: #ffffff;
             }
 
             .initial-loader__content {
@@ -119,23 +119,23 @@
                 height: 4px;
                 overflow: hidden;
                 border-radius: 9999px;
-                background: rgb(56 189 248 / 0.2);
+                background: rgb(0 120 212 / 0.25);
             }
 
             html.light .initial-loader__track {
-                background: rgb(2 132 199 / 0.2);
+                background: rgb(0 95 184 / 0.18);
             }
 
             .initial-loader__bar {
                 height: 100%;
                 width: 0%;
                 border-radius: 9999px;
-                background: #7dd3fc;
+                background: #0078d4;
                 transition: width 0.12s ease-out;
             }
 
             html.light .initial-loader__bar {
-                background: #0369a1;
+                background: #005fb8;
             }
 
             .initial-loader__percent {
@@ -144,11 +144,11 @@
                 font-size: 0.75rem;
                 letter-spacing: 0.15em;
                 text-align: right;
-                color: #7dd3fc;
+                color: #9d9d9d;
             }
 
             html.light .initial-loader__percent {
-                color: #0369a1;
+                color: #616161;
             }
 
             .initial-loader__label {
@@ -158,36 +158,11 @@
                 letter-spacing: 0.28em;
                 text-align: center;
                 text-transform: uppercase;
-                color: #7dd3fc;
+                color: #9d9d9d;
             }
 
             html.light .initial-loader__label {
-                color: #0369a1;
-            }
-
-            html.dark.accent-purple .initial-loader__track,
-            html.light.accent-purple .initial-loader__track {
-                background: rgb(131 67 210 / 0.2);
-            }
-
-            html.dark.accent-purple .initial-loader__bar,
-            html.dark.accent-purple .initial-loader__percent,
-            html.dark.accent-purple .initial-loader__label {
-                color: #b593ef;
-            }
-
-            html.dark.accent-purple .initial-loader__bar {
-                background: #8343d2;
-            }
-
-            html.light.accent-purple .initial-loader__bar,
-            html.light.accent-purple .initial-loader__percent,
-            html.light.accent-purple .initial-loader__label {
-                color: #6432aa;
-            }
-
-            html.light.accent-purple .initial-loader__bar {
-                background: #8343d2;
+                color: #616161;
             }
 
             /* The visible texts are generated, so text extractors that skip CSS don't read the loader as page content. */

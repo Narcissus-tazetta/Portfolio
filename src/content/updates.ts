@@ -11,7 +11,7 @@ export const updatesLabels = {
     commitLink: { ja: "コミットを見る", en: "View commit" } satisfies LocalizedText,
 } as const;
 
-const GITHUB_REPO = "https://github.com/Narcissus-tazetta/Portfolio";
+export const GITHUB_REPO = "https://github.com/Narcissus-tazetta/Portfolio";
 
 export function commitUrl(sha: string): string {
     return `${GITHUB_REPO}/commit/${sha}`;
