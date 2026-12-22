@@ -141,7 +141,7 @@ async function collectRoutes(server: ViteDevServer): Promise<RouteMeta[]> {
     return routes;
 }
 
-// GitHub Pages only serves static files, so every shareable route needs its own
+// Cloudflare Pages only serves static files, so every shareable route needs its own
 // document — otherwise crawlers and link previews all read the home page's tags.
 function prerenderRoutesPlugin(): Plugin {
     return {
